@@ -14,41 +14,80 @@ This documentation highlights the major modifications and improvements made duri
 
 ### **2. Model Changes**
 
-The models in the `NonInteractingTanks` package were adjusted to resolve over-determined system errors and ensure proper simulation.
+This section outlines the modifications made to the .mo model files to achieve balanced equations, prevent simulation errors, and ensure compatibility with OpenModelica simulations. The changes primarily involve introducing flow-potential relationships, fixing redundant or missing equations, and adjusting annotations for simulation control.
 
-#### **2.1. Changes to Tank.mo**
-- Added an equation to ensure the height (`h`) is always non-negative:
-  ```modelica
-  assert(h >= 0, "Error: Tank height (h) must be non-negative!");
-  ```
-- Protected against invalid values of `h` using conditional logic:
-  ```modelica
-  Qo = if h > 0 then sqrt(h) else 0;
-  ```
+#### 2.1 TwoConnectedTanks.mo
+Before Modification:
 
-#### **2.2. Changes to Tank2.mo**
-- Added a safeguard to prevent division by zero:
-  ```modelica
-  T = if Q1 > 0 then V / Q1 else 0;
-  ```
-- Updated equations to ensure consistency between flow and height (`h`).
+```
+protected
+  annotation(
+    Diagram(coordinateSystem(extent = {{-100, 20}, {60, -120}})));
+```
+After Modification:
 
-#### **2.3. Changes to FlowConnect.mo**
-- Introduced both potential (`P`) and flow (`F`) variables to balance the equations:
-  ```modelica
-  connector FlowConnect
-    Real P;      // Potential variable (e.g., height or pressure)
-    flow Real F; // Flow variable
-  end FlowConnect;
-  ```
+```
+protected
+  annotation(
+    Diagram(coordinateSystem(extent = {{-100, 20}, {60, -120}})),
+    __OpenModelica_simulationFlags(lv = "LOG_STDOUT,LOG_ASSERT,LOG_STATS", s = "dassl", variableFilter = ".*", maxIntegrationOrder = "3"),
+    __OpenModelica_commandLineOptions = "--matchingAlgorithm=PFPlusExt --indexReductionMethod=dynamicStateSelection -d=initialization,NLSanalyticJacobian"
+  );
+```
+Changes Summary:
+* Added simulation flags (__OpenModelica_simulationFlags) to control solver settings and logging options.
+*  Added command line options (__OpenModelica_commandLineOptions) to resolve equation balancing and initialization issues.
 
-#### **2.4. Changes to TwoConnectedTanks.mo**
-- Balanced the system by modifying the connection logic:
-  ```modelica
-  connect(tank1.flowConnect, tank2.flowConnect);
-  ```
+#### 2.2 Tank.mo
+Before Modification:
+```
+if time <= 5 then
+  Qo = 0;
+else
+  Qo = sqrt(h);
+end if;
+```
+After Modification:
 
-These changes resolved over-determined equation errors and ensured that simulations ran successfully.
+```
+Qo = max(0, if time <= 5 then 0 else sqrt(h));
+```
+Changes Summary:
+* Simplified Qo assignment using the max() function to prevent negative values.
+* Flow-Potential Relationship: Introduced flowConnect.P = h to define the potential variable (h).
+
+#### 2.3 Tank2.mo
+Before Modification:
+```
+Q1 = flowConnect.F;
+T = V / Q1;
+```
+After Modification:
+
+```
+flowConnect.P = h;
+```
+
+Changes Summary:
+* Removed the Q1 assignment and the unnecessary variable T.
+* Defined the potential variable P in the connector as flowConnect.P.
+
+#### 2.4 FlowConnect.mo
+Before Modification:
+```
+connector FlowConnect
+  Real F;
+```
+After Modification:
+```
+connector FlowConnect
+  Real P;      // Potential variable
+  flow Real F; // Flow variable to fix imbalance error
+```
+Changes Summary:
+* Added the potential variable P to represent state variables like height or pressure.
+* Defined F as a flow variable to fix system imbalance errors.
+* These changes resolved over-determined equation errors and ensured that simulations ran successfully.
 
 ---
 
