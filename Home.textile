@@ -1,0 +1,40 @@
+h1. Welcome to the OpenModelica-GUI wiki!
+
+This is where you will find information regarding all the changes incorporated in the application to make certain features work and my reasons behind adding or discarding them.
+Currently, the documentation deals with key changes in the models and how they affect the simulation and overall execution of the application I made as part of screening task for FOSSEE.
+
+This app was developed in several stages, some of which were experimental, some test and some checks.
+I have used various methods for checks and linting and formatting, each one tested and then improved upon.
+
+I started with a simple UI, with the fields inserted as required by the details documentation. 
+</br>
+<img src="https://github.com/user-attachments/assets/a5382938-702b-41ff-87db-bafcc969d0f4" alt="simple app ui" width="800" height="500">
+
+***
+h2. The Initial UI and Model Errors
+
+Next, I worked on the issues with the labels and small issues like spacing, to make things readable.
+Since OpenModelica was pretty new for me, I didn't get the model to simulate properly with the simple instructions found online. So I started debugging.
+Fist check yielded errors in all files, from trivial equations to division by zero errors to lack of potential variables.
+</br>
+<img src="https://github.com/user-attachments/assets/d214e784-3b1e-424a-89ef-3dfd1dd663dd" alt="error message" width="1500" height="700">
+<img src="https://github.com/user-attachments/assets/a14b4049-0518-434d-9b99-cb35f03d8df4" alt="error message" width="1500" height="700">
+
+***
+
+h2. Missing File Error
+
+Afterwards, I got a missing file error for libRunSimulationC.dll . I raised an issue in the OpenModelica repository asking if this was an issue and where to find the file, turns out there was issue with the simulation. This was not visible when I ran the exe file through GUI, as it only caught the process error and showed me a single simulation error output.
+<img src="https://github.com/user-attachments/assets/c96d32cc-72f0-4005-8404-d78c3eec8c73" alt="error pop-up" width="800" height="700">
+
+So I checked files. The models needed work, so I experimented with small modifications first. But that didn't work either. So I mailed the team to ask if we were allowed to make changes. Got a yes and got to work.
+The detailed documentation about the changes I made and why are in the next page "About the Process":https://github.com/techy4shri/OpenModelica-GUI/wiki/About-the-Process
+
+***
+h2. Command-line Execution Works!
+
+The simulation first worked for commandline after I set environment variables for user and system. 
+<img src="https://github.com/user-attachments/assets/3d727084-cf9a-45dd-aa40-9a51375c1146" alt="cmd output" width="1500" height="700">
+
+After this worked, I added flags backin code. Worked with LOG flags separately to see which one was giving me error. Once I found out how to make it work, I modified the code as I wanted, i.e., put each feature under its own method while also handling some of the error gracefully.
+
