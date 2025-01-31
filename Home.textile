@@ -47,4 +47,6 @@ Next, I worked on the gui and the error handling side by side, experimenting wit
 
 h2. Adding Flags and Streamlining the output
 
-So since the xml flag needed more space and I wanted to show the output in the app properly, I added 
+So since the xml flag needed more space and I wanted to show the output in the app properly, I added a space for that.
+After everything, here's how the app looks now:
+<img src="https://github.com/user-attachments/assets/368e8c02-b837-48f5-a2b9-9a33d303a539" alt="application final look" width="600" height="520">
