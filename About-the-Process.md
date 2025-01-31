@@ -91,9 +91,10 @@ Changes Summary:
 
 ---
 
-### **3. GUI Application Modifications**
+### **3. GUI Application Development**
 
 The Python GUI, built using **PyQt6**, underwent various updates for functionality, usability, and aesthetics.
+After the base development was done, the code updates happened in parts as I worked on simulating the model and making the interface interactive and user friendly. Here are a few notable modifications I did while coding the application.
 
 #### **3.1. Executable Selection**
 - The **Browse** button allows users to select the OpenModelica-generated executable.
@@ -103,10 +104,12 @@ The Python GUI, built using **PyQt6**, underwent various updates for functionali
 - The `startTime` and `stopTime` inputs were modified to display vertically instead of horizontally due to layout spacing issues.
 - Labels and input fields were aligned to reduce excessive spacing.
 
-**Previous Layout:**
-- The fields were placed horizontally with large gaps between them.
+**Features under Method**
+- At first the fields were placed under one function `init_ui` as I added and removed feature attributes.
+- Now, all of them are under separate methods for ease of maintainibility and reading.
   
-**Current Layout:**
+**Layout Change:**
+- The fields were placed horizontally with large gaps between them.
 - The fields are vertically aligned, with reduced space between labels and input fields.
 
 #### **3.3. Output Display**
@@ -117,6 +120,7 @@ The Python GUI, built using **PyQt6**, underwent various updates for functionali
 - A gradient background was added to the main window for a modern look.
 - Example colors (`#ffecd2`, `#fcb69f`) were used, which can be customized.
 
+It must be noted that I took the suggestion of applying OOP concepts and keeping the code pythonic and PEP8 abiding, so some sections were completely altered as I experimented with what worked and what didn't; both functionally and non-functionally.
 ---
 
 ### **4. Simulation Execution Process**
