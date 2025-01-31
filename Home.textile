@@ -21,6 +21,12 @@ Fist check yielded errors in all files, from trivial equations to division by ze
 <img src="https://github.com/user-attachments/assets/a14b4049-0518-434d-9b99-cb35f03d8df4" alt="error message" width="1500" height="700">
 
 ***
+h2. Linting and Formatting
+
+Since I have only ever used linters and formatter in organisation code before, setting them up was fun. I had recently worked on openlibrary codebase and they use pre-commit, ruff, black and pyproject.toml for handling their code standard. So I was good. I did have to make a check file for my own to run properly and then add a pylintrc (because apparantly pylint flags some of the standard lib imports too?!?!) Took a while to set up formatting because vs code has quite a few commands which are apparantly depreciated when writing 
+bc. settings.json
+
+***
 
 h2. Missing File Error
 
@@ -37,4 +43,8 @@ The simulation first worked for commandline after I set environment variables fo
 <img src="https://github.com/user-attachments/assets/3d727084-cf9a-45dd-aa40-9a51375c1146" alt="cmd output" width="1500" height="700">
 
 After this worked, I added flags backin code. Worked with LOG flags separately to see which one was giving me error. Once I found out how to make it work, I modified the code as I wanted, i.e., put each feature under its own method while also handling some of the error gracefully.
+Next, I worked on the gui and the error handling side by side, experimenting with them.
 
+h2. Adding Flags and Streamlining the output
+
+So since the xml flag needed more space and I wanted to show the output in the app properly, I added 
