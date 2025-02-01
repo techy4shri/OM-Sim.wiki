@@ -3,6 +3,10 @@ h1. Welcome to the OpenModelica-GUI wiki!
 This is where you will find information regarding all the changes incorporated in the application to make certain features work and my reasons behind adding or discarding them.
 Currently, the documentation deals with key changes in the models and how they affect the simulation and overall execution of the application I made as part of screening task for FOSSEE.
 
+h2. Current Look and Start of development
+
+<img src="https://github.com/user-attachments/assets/5cd83a8d-4036-4a4f-a004-ce80c0793117" alt="present ui">
+
 This app was developed in several stages, some of which were experimental, some test and some checks.
 I have used various methods for checks and linting and formatting, each one tested and then improved upon.
 
