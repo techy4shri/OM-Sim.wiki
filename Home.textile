@@ -5,7 +5,7 @@ Currently, the documentation deals with key changes in the models and how they a
 
 h2. Current Look and Start of development
 
-<img src="https://github.com/user-attachments/assets/5cd83a8d-4036-4a4f-a004-ce80c0793117" alt="present ui">
+<img src="https://github.com/user-attachments/assets/5cd83a8d-4036-4a4f-a004-ce80c0793117" alt="present ui" width="600" height="520">
 
 This app was developed in several stages, some of which were experimental, some test and some checks.
 I have used various methods for checks and linting and formatting, each one tested and then improved upon.
